@@ -23,7 +23,7 @@ else:
     PY3 = True
     from importlib import reload as reload_module
     def b(s):
-        return bytes(s, DEFAULT_ENCODING)
+        return bytes(s, 'latin-1')
     from io import StringIO, BytesIO
     text_type = str
     binary_type = bytes
