@@ -23,7 +23,9 @@ else:
     PY3 = True
     from importlib import reload as reload_module
     def b(s):
-        return bytes(s, DEFAULT_ENCODING)
+        # Mirror Python 2's byte-string literal behavior by preserving the
+        # original 0x00-0xff code points instead of re-encoding as UTF-8.
+        return bytes(s, 'latin-1')
     from io import StringIO, BytesIO
     text_type = str
     binary_type = bytes
